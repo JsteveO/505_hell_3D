@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset='utf-8'>
+  <title>3D Mars</title>
+  <link rel='stylesheet' href='static/style.css'>
+</head>
+
+<body>
+
+  <!-- TITULO SUPERIOR -->
+  <div class="title-container">
+    <img src="static/images/infierno.png" alt="Infierno" class="title-image">
+  </div>
+
+  <!-- BOTON INFERIOR -->
+<div class="button-container">
+  <button id="enterButton" class="inferno-button">
+    Entrar a este Infierno
+  </button>
+</div>
+
+  <!-- PANEL FORMULARIO -->
+<div id="register-panel">
+    <!-- FORMULARIO -->
+    <form id="registerForm" class="register-form">
+        <h2>Registro</h2>
+        <label>Nombre</label>
+        <input type="text" name="nombre" required>
+        <label>Edad</label>
+        <select name="edad" required>
+            <option value="" disabled selected>
+                Selecciona tu edad
+            </option>
+
+            <option>15-17</option>
+            <option>18-24</option>
+            <option>25+</option>
+        </select>
+
+        <label>Género</label>
+        <select name="genero" required>
+            <option value="" disabled selected>
+                Selecciona tu género
+            </option>
+
+            <option>Hombre</option>
+            <option>Mujer</option>
+            <option>Lgtbi+</option>
+
+        </select>
+
+        <label>WhatsApp</label>
+        <input type="tel" name="whatsapp" required>
+        
+        <button type="submit">
+            Ingresar
+        </button>
+    </form>
+
+    <!-- WELCOME -->
+
+    <div id="welcomeContainer">
+        <img
+            src="/static/images/welcome_hell.png"
+            class="welcome-image">
+        <h1 id="welcomeName"></h1>
+
+        <p class="welcome-date">
+          Registro Exitoso 
+          El 06-06-26 te espera
+        </p>
+        <button id="backButton">
+            Inicio
+        </button>
+    </div>
+</div>
+
+
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r73/three.min.js'></script>
+  <script src='https://s3-us-west-2.amazonaws.com/s.cdpn.io/141228/OrbitControls.js'></script>
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/dat-gui/0.5.1/dat.gui.min.js'></script>
+  <script src="static/script.js"></script>
+  
+
+  <audio id="music" autoplay loop>
+    <source src="{{ url_for('static', filename='audio/Boadicea.mp3') }}" type="audio/mp3">
+  </audio>
+
+</body>
+
+</html>

@@ -1,0 +1,174 @@
+body
+{
+  margin: 0;
+}
+canvas
+{
+  display: block;
+}
+
+/* TITULO EN IMAGEN */
+.title-container{
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.title-image{
+    width: 350px;
+    max-width: 80vw;
+    height: auto;
+    opacity: 0.95;
+}
+
+/* boton entrar al infierno */
+/* TITULO */
+
+.title-container{
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.title-image{
+    width: 350px;
+    max-width: 80vw;
+    height: auto;
+}
+
+
+/* BOTON */
+
+.button-container{
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+}
+
+.inferno-button{
+    padding: 18px 40px;
+    font-size: 18px;
+    border: 2px solid white;
+    background: rgba(0,0,0,0.4);
+    color: white;
+    cursor: pointer;
+    border-radius: 12px;
+    backdrop-filter: blur(8px);
+    transition: 0.3s ease;
+}
+
+.inferno-button:hover{
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.1);
+}
+
+/* PANEL DERECHA */
+
+#register-panel{
+    position: fixed;
+    top: 0;
+    right: -500px;
+
+    width: 400px;
+    height: 100vh;
+
+    background: rgba(0,0,0,0.88);
+
+    backdrop-filter: blur(12px);
+
+    z-index: 100;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    transition: right 1.2s ease;
+}
+
+/* PANEL ACTIVO */
+
+#register-panel.active{
+    right: 0;
+}
+
+/* FORMULARIO */
+
+.register-form{
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.register-form h2{
+    color: white;
+    font-size: 32px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.register-form input{
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.08);
+    color: white;
+    font-size: 16px;
+}
+
+.register-form input::placeholder{
+    color: rgba(255,255,255,0.6);
+}
+
+.register-form button{
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    background: #8B0000;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-form button:hover{
+    transform: scale(1.03);
+    background: #b30000;
+}
+
+/* WELCOME */
+
+#welcomeContainer{
+    display: none;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    color: white;
+    text-align: center;
+}
+
+#welcomeName{
+    font-size: 42px;
+    margin: 0;
+}
+
+.welcome-date{
+    color: #ff5555;
+    font-size: 24px;
+}
+
+.welcome-image{
+    width: 300px;
+    max-width: 80%;
+}

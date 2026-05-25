@@ -6,6 +6,7 @@ let camera = new THREE.PerspectiveCamera(45, aspect, 0.1, 1500);
 let cameraRotation = 0;
 let cameraRotationSpeed = 0.001;
 let cameraAutoRotation = true;
+let zooming = false;
 let orbitControls = new THREE.OrbitControls(camera);
 
 // Lights
@@ -153,9 +154,9 @@ let mars = createPlanet({
       shininess: 10 },
 
     textures: {
-      map: './assets/map.jpg',
-      bumpMap: './assets/bump_map.png',
-      specularMap: './assets/rgb_sketchmap.jpg' } },
+      map: './static/Assets/map.jpg',
+      bumpMap: './static/Assets/bump_map.png',
+      specularMap: './static/Assets/rgb_sketchmap.jpg' } },
 
 
   atmosphere: {
@@ -164,8 +165,8 @@ let mars = createPlanet({
       opacity: 0.8 },
 
     textures: {
-      map: './assets/cloud_map.png',
-      alphaMap: './assets/cloud_map.png' },
+      map: './static/Assets/cloud_map.png',
+      alphaMap: './static/Assets/cloud_map.png' },
 
     glow: {
       size: 0.02,
@@ -245,7 +246,7 @@ let galaxy = new THREE.Mesh(galaxyGeometry, galaxyMaterial);
 // Load Galaxy Textures
 textureLoader.crossOrigin = true;
 textureLoader.load(
-'./assets/background.jpg',
+'./static/Assets/background.jpg',
 function (texture) {
   galaxyMaterial.map = texture;
   scene.add(galaxy);
@@ -282,12 +283,22 @@ window.addEventListener('resize', function () {
 let render = function () {
   mars.getObjectByName('surface').rotation.y += 1 / 32 * 0.01;
   mars.getObjectByName('atmosphere').rotation.y += 1 / 16 * 0.01;
-  if (cameraAutoRotation) {
+  if (cameraAutoRotation && !zooming) {
     cameraRotation += cameraRotationSpeed;
     camera.position.y = 0;
     camera.position.x = 2 * Math.sin(cameraRotation);
     camera.position.z = 2 * Math.cos(cameraRotation);
     camera.lookAt(mars.position);
+  }
+  /* ZOOM CINEMATOGRAFICO */
+  if (zooming){
+      // acercamiento suave
+      camera.position.lerp(
+          new THREE.Vector3(0, 0, 1.15),
+          0.02
+      );
+      // mirar siempre al planeta
+      camera.lookAt(mars.position);
   }
   requestAnimationFrame(render);
   renderer.render(scene, camera);
@@ -369,3 +380,86 @@ guiAtmosphericGlow.add(atmosphericGlowControls, 'fade', 0, 50).onChange(function
 guiAtmosphericGlow.addColor(atmosphericGlowControls, 'color').onChange(function (value) {
   mars.getObjectByName('atmosphericGlow').material.uniforms.glowColor.value.setHex(value);
 });
+
+// activar zoom
+const enterButton = document.getElementById('enterButton');
+const registerPanel = document.getElementById('register-panel');
+
+zooming = false;
+
+enterButton.addEventListener('click', (e) => {
+    e.preventDefault();
+    // activar zoom
+    zooming = true;
+    // abrir panel despues
+    setTimeout(() => {
+        registerPanel.classList.add('active');
+    }, 1800);
+    const music = document.getElementById('music');
+    music.play();
+});
+
+// ==========================
+// REGISTER AJAX
+// ==========================
+
+const registerForm = document.getElementById('registerForm');
+const welcomeContainer = document.getElementById('welcomeContainer');
+const welcomeName = document.getElementById('welcomeName');
+const backButton = document.getElementById('backButton');
+
+if(registerForm){
+    registerForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const formData = new FormData(registerForm);
+        const response = await fetch('/register', {
+            method: 'POST',
+            body: formData
+        });
+
+        const data = await response.json();
+
+
+        // MENOR DE EDAD
+        if(!data.success){
+            welcomeImage.src = "/static/images/infierno.png";
+            welcomeName.innerText = data.name;
+            welcomeDate.innerText = "Registro denegado";
+            welcomeDate.style.color = "red";
+            return;
+        }
+
+        // ACCESO PERMITIDO
+            welcomeImage.src = "/static/images/welcome_hell.png";
+            welcomeDate.innerText = "El 06-06-26 te espera";
+            welcomeDate.style.color = "#ff5555";
+            welcomeName.innerText = data.name;
+
+        // LIMPIAR FORM
+        registerForm.reset();
+
+        // OCULTAR FORM
+        registerForm.style.display = 'none';
+
+        // MOSTRAR WELCOME
+        welcomeContainer.style.display = 'flex';
+
+        // NOMBRE
+        welcomeName.innerText = data.name;
+    });
+
+}
+
+// BOTON VOLVER
+
+if(backButton){
+    backButton.addEventListener('click', () => {
+        // ocultar welcome
+        welcomeContainer.style.display = 'none';
+        // mostrar form
+        registerForm.style.display = 'flex';
+        // cerrar panel
+        registerPanel.classList.remove('active');
+    });
+
+}
