@@ -172,3 +172,122 @@ canvas
     width: 300px;
     max-width: 80%;
 }
+
+.register-form select{
+
+    padding: 16px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.08);
+
+    color: black;
+
+    font-size: 16px;
+
+}
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media screen and (max-width: 768px){
+
+    /* TITULO */
+
+    .title-image{
+
+        width: 220px;
+
+    }
+
+    /* PANEL */
+
+    #register-panel{
+
+        width: 100%;
+
+        right: -100%;
+
+    }
+
+    /* FORM */
+
+    .register-form{
+
+        width: 85%;
+
+        gap: 16px;
+
+    }
+
+    .register-form h2{
+
+        font-size: 26px;
+
+    }
+
+    .register-form input,
+    .register-form select{
+
+        padding: 14px;
+
+        font-size: 15px;
+
+    }
+
+    .register-form button{
+
+        padding: 14px;
+
+        font-size: 16px;
+
+    }
+
+    /* BOTON ENTRAR */
+
+    .inferno-button{
+
+        padding: 14px 28px;
+
+        font-size: 16px;
+
+    }
+
+    /* WELCOME */
+
+    .welcome-image{
+
+        width: 85%;
+
+        max-width: 320px;
+
+    }
+
+    #welcomeName{
+
+        font-size: 28px;
+
+        text-align: center;
+
+    }
+
+    #welcomeDate{
+
+        font-size: 18px;
+
+        text-align: center;
+
+    }
+
+    #backButton{
+
+        width: 80%;
+
+        max-width: 260px;
+
+    }
+
+}

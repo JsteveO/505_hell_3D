@@ -403,63 +403,132 @@ enterButton.addEventListener('click', (e) => {
 // REGISTER AJAX
 // ==========================
 
-const registerForm = document.getElementById('registerForm');
-const welcomeContainer = document.getElementById('welcomeContainer');
-const welcomeName = document.getElementById('welcomeName');
-const backButton = document.getElementById('backButton');
+const registerForm =
+    document.getElementById('registerForm');
 
-if(registerForm){
-    registerForm.addEventListener('submit', async (e) => {
+const welcomeContainer =
+    document.getElementById('welcomeContainer');
+
+const welcomeName =
+    document.getElementById('welcomeName');
+
+const welcomeImage =
+    document.getElementById('welcomeImage');
+
+const welcomeDate =
+    document.getElementById('welcomeDate');
+
+const backButton =
+    document.getElementById('backButton');
+
+// ==========================
+// REGISTER
+// ==========================
+
+registerForm.addEventListener(
+    'submit',
+    async (e) => {
+
         e.preventDefault();
-        const formData = new FormData(registerForm);
-        const response = await fetch('/register', {
-            method: 'POST',
-            body: formData
-        });
 
-        const data = await response.json();
+        const formData =
+            new FormData(registerForm);
 
+        const response =
+            await fetch('/register', {
 
-        // MENOR DE EDAD
-        if(!data.success){
-            welcomeImage.src = "/static/images/infierno.png";
-            welcomeName.innerText = data.name;
-            welcomeDate.innerText = "Registro denegado";
-            welcomeDate.style.color = "red";
-            return;
-        }
+                method: 'POST',
 
-        // ACCESO PERMITIDO
-            welcomeImage.src = "/static/images/welcome_hell.png";
-            welcomeDate.innerText = "El 06-06-26 te espera";
-            welcomeDate.style.color = "#ff5555";
-            welcomeName.innerText = data.name;
+                body: formData
 
-        // LIMPIAR FORM
-        registerForm.reset();
+            });
 
-        // OCULTAR FORM
+        const data =
+            await response.json();
+
+        // ocultar form
+
         registerForm.style.display = 'none';
 
-        // MOSTRAR WELCOME
+        // mostrar welcome
+
         welcomeContainer.style.display = 'flex';
 
-        // NOMBRE
+        // nombre
+
         welcomeName.innerText = data.name;
-    });
 
-}
+        // =====================
+        // DENEGADO
+        // =====================
 
-// BOTON VOLVER
+        if(data.type === 'denied'){
 
-if(backButton){
-    backButton.addEventListener('click', () => {
-        // ocultar welcome
-        welcomeContainer.style.display = 'none';
-        // mostrar form
-        registerForm.style.display = 'flex';
-        // cerrar panel
-        registerPanel.classList.remove('active');
-    });
+            welcomeImage.src =
+                "/static/images/denied_hell.png";
 
-}
+            welcomeDate.innerText =
+                "Registro denegado";
+
+            welcomeDate.style.color =
+                "red";
+
+        }
+
+        // =====================
+        // MUJER
+        // =====================
+
+        else if(data.type === 'woman'){
+
+            welcomeImage.src =
+                "/static/images/welcome_hell.png";
+
+            welcomeDate.innerText =
+                "Cover Free";
+
+            welcomeDate.style.color =
+                "#ff5555";
+
+        }
+
+        // =====================
+        // HOMBRE
+        // =====================
+
+        else if(data.type === 'man'){
+
+            welcomeImage.src =
+                "/static/images/welcome_hell.png";
+
+            welcomeDate.innerText =
+                "Cover 50%";
+
+            welcomeDate.style.color =
+                "#ff5555";
+
+        }
+
+        registerForm.reset();
+
+    }
+);
+
+// ==========================
+// BACK BUTTON
+// ==========================
+
+backButton.addEventListener('click', () => {
+
+    welcomeContainer.style.display = 'none';
+
+    registerForm.style.display = 'flex';
+
+    registerPanel.classList.remove('active');
+
+    zooming = false;
+
+    // reset cámara
+    camera.position.set(1, 0, 2);
+
+});

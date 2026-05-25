@@ -2,9 +2,11 @@
 <html>
 
 <head>
-  <meta charset='utf-8'>
-  <title>3D Mars</title>
-  <link rel='stylesheet' href='static/style.css'>
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.ico') }}">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset='UTF-8'>
+  <title>505</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
@@ -23,58 +25,82 @@
 
   <!-- PANEL FORMULARIO -->
 <div id="register-panel">
-    <!-- FORMULARIO -->
-    <form id="registerForm" class="register-form">
+
+    <!-- FORM -->
+
+    <form
+        id="registerForm"
+        class="register-form"
+    >
+
         <h2>Registro</h2>
-        <label>Nombre</label>
-        <input type="text" name="nombre" required>
-        <label>Edad</label>
+
+        <input
+            type="text"
+            name="nombre"
+            placeholder="Nombre"
+            required
+        >
+
         <select name="edad" required>
-            <option value="" disabled selected>
-                Selecciona tu edad
-            </option>
+
+            <option value="">Edad</option>
 
             <option>15-17</option>
+
             <option>18-24</option>
+
             <option>25+</option>
+
         </select>
 
-        <label>Género</label>
         <select name="genero" required>
-            <option value="" disabled selected>
-                Selecciona tu género
-            </option>
+
+            <option value="">Género</option>
 
             <option>Hombre</option>
+
             <option>Mujer</option>
-            <option>Lgtbi+</option>
 
         </select>
 
-        <label>WhatsApp</label>
-        <input type="tel" name="whatsapp" required>
-        
+        <input
+            type="tel"
+            name="whatsapp"
+            placeholder="WhatsApp"
+            required
+        >
+
         <button type="submit">
+
             Ingresar
+
         </button>
+
     </form>
 
     <!-- WELCOME -->
 
     <div id="welcomeContainer">
+
         <img
+            id="welcomeImage"
+            class="welcome-image"
             src="/static/images/welcome_hell.png"
-            class="welcome-image">
+        >
+
         <h1 id="welcomeName"></h1>
 
-        <p class="welcome-date">
-          Registro Exitoso 
-          El 06-06-26 te espera
-        </p>
+        <p id="welcomeDate"></p>
+
         <button id="backButton">
+
             Inicio
+
         </button>
+
     </div>
+
 </div>
 
 

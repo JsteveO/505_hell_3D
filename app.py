@@ -21,15 +21,27 @@ def register():
         # VALIDAR EDAD
 
     if age == "15-17":
-
         return jsonify({
             "success": False,
-            "name": name
+            "type": "denied",
+            "name": name,
+            "message": "Registro denegado"
+
+        })
+
+    if gender == "Mujer":
+        return jsonify({
+            "success": True,
+            "type": "woman",
+            "name": name,
+            "message": "Cover Free"
         })
 
     return jsonify({
         "success": True,
-        "name": name
+        "type": "man",
+        "name": name,
+        "message": "Cover 50%"
     })
 
     
