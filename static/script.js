@@ -421,6 +421,9 @@ const welcomeDate =
 const backButton =
     document.getElementById('backButton');
 
+const captureText =
+    document.getElementById('captureText');
+
 // ==========================
 // REGISTER
 // ==========================
@@ -472,6 +475,8 @@ registerForm.addEventListener(
 
             welcomeDate.style.color =
                 "red";
+            captureText.style.display =
+                "none";
 
         }
 
@@ -489,6 +494,8 @@ registerForm.addEventListener(
 
             welcomeDate.style.color =
                 "#ff5555";
+            captureText.style.display =
+                "block";
 
         }
 
@@ -506,6 +513,8 @@ registerForm.addEventListener(
 
             welcomeDate.style.color =
                 "#ff5555";
+            captureText.style.display =
+                "block";
 
         }
 

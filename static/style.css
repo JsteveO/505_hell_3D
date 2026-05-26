@@ -1,13 +1,27 @@
-body
-{
-  margin: 0;
-}
-canvas
-{
-  display: block;
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* TITULO EN IMAGEN */
+body{
+    overflow: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    background: black;
+}
+
+canvas{
+    display: block;
+}
+
+/* =========================================================
+   TITLE
+========================================================= */
+
 .title-container{
     position: absolute;
     top: 20px;
@@ -24,26 +38,9 @@ canvas
     opacity: 0.95;
 }
 
-/* boton entrar al infierno */
-/* TITULO */
-
-.title-container{
-    position: absolute;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
-    pointer-events: none;
-}
-
-.title-image{
-    width: 350px;
-    max-width: 80vw;
-    height: auto;
-}
-
-
-/* BOTON */
+/* =========================================================
+   ENTER BUTTON
+========================================================= */
 
 .button-container{
     position: absolute;
@@ -55,14 +52,25 @@ canvas
 
 .inferno-button{
     padding: 18px 40px;
-    font-size: 18px;
+
     border: 2px solid white;
-    background: rgba(0,0,0,0.4);
-    color: white;
-    cursor: pointer;
     border-radius: 12px;
+
+    background: rgba(0,0,0,0.4);
+
+    color: white;
+
+    font-size: 18px;
+    font-weight: 500;
+
+    cursor: pointer;
+
     backdrop-filter: blur(8px);
-    transition: 0.3s ease;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease,
+        opacity 0.3s ease;
 }
 
 .inferno-button:hover{
@@ -70,7 +78,9 @@ canvas
     background: rgba(255,255,255,0.1);
 }
 
-/* PANEL DERECHA */
+/* =========================================================
+   REGISTER PANEL
+========================================================= */
 
 #register-panel{
     position: fixed;
@@ -80,92 +90,154 @@ canvas
     width: 400px;
     height: 100vh;
 
-    background: rgba(0,0,0,0.88);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    background: rgba(0,0,0,0.44);
 
     backdrop-filter: blur(12px);
 
     z-index: 100;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    transition: right 1.2s ease;
+    transition: right 1s ease;
 }
-
-/* PANEL ACTIVO */
 
 #register-panel.active{
     right: 0;
 }
 
-/* FORMULARIO */
+/* =========================================================
+   FORM
+========================================================= */
 
 .register-form{
-    width: 80%;
+    width: 100%;
+
     display: flex;
     flex-direction: column;
-    gap: 20px;
+
+    gap: 18px;
 }
 
 .register-form h2{
+    margin-bottom: 10px;
+
     color: white;
+
     font-size: 32px;
+    font-weight: 700;
+
     text-align: center;
-    margin-bottom: 20px;
 }
 
-.register-form input{
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.register-form input,
+.register-form select{
+    width: 100%;
+
     padding: 16px;
+
     border: none;
     border-radius: 10px;
+
     background: rgba(255,255,255,0.08);
+
     color: white;
+
     font-size: 16px;
+
+    outline: none;
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
 .register-form input::placeholder{
     color: rgba(255,255,255,0.6);
 }
 
-.register-form button{
-    padding: 16px;
-    border: none;
-    border-radius: 12px;
-    background: #8B0000;
-    color: white;
-    font-size: 18px;
+/* SELECT OPTIONS */
+
+.register-form select{
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
     cursor: pointer;
-    transition: 0.3s;
 }
 
-.register-form button:hover{
+.register-form select option{
+    background: #111;
+    color: white;
+}
+
+/* FOCUS */
+
+.register-form input:focus,
+.register-form select:focus{
+    background: rgba(255,255,255,0.12);
+
+    box-shadow:
+        0 0 12px rgba(255,0,0,0.35);
+}
+
+/* =========================================================
+   FORM BUTTON
+========================================================= */
+
+.register-form button,
+#backButton{
+    padding: 16px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: #8B0000;
+
+    color: white;
+
+    font-size: 18px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.register-form button:hover,
+#backButton:hover{
     transform: scale(1.03);
     background: #b30000;
 }
 
-/* WELCOME */
+/* =========================================================
+   WELCOME
+========================================================= */
 
 #welcomeContainer{
     display: none;
+
     width: 100%;
     height: 100%;
+
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
     gap: 20px;
-    color: white;
+
     text-align: center;
-}
 
-#welcomeName{
-    font-size: 42px;
-    margin: 0;
-}
-
-.welcome-date{
-    color: #ff5555;
-    font-size: 24px;
+    color: white;
 }
 
 .welcome-image{
@@ -173,121 +245,90 @@ canvas
     max-width: 80%;
 }
 
-.register-form select{
+#welcomeName{
+    font-size: 42px;
+    font-weight: 700;
+}
 
-    padding: 16px;
+#welcomeDate{
+    font-size: 24px;
+    color: #ff5555;
+}
 
-    border: none;
+.capture-text{
 
-    border-radius: 10px;
-
-    background: rgba(255,255,255,0.08);
-
-    color: black;
-
-    font-size: 16px;
+    display: none;
+    color: white;
+    font-size: 18px;
+    letter-spacing: 2px;
+    opacity: 0.8;
+    text-transform: uppercase;
 
 }
 
-/* =========================
-   RESPONSIVE MOBILE
-========================= */
+/* =========================================================
+   MOBILE
+========================================================= */
 
 @media screen and (max-width: 768px){
 
-    /* TITULO */
+    /* TITLE */
 
     .title-image{
-
         width: 220px;
-
     }
 
     /* PANEL */
 
     #register-panel{
-
         width: 100%;
-
         right: -100%;
+        padding: 24px;
+    }
 
+    /* BUTTON */
+
+    .inferno-button{
+        padding: 14px 28px;
+        font-size: 16px;
     }
 
     /* FORM */
 
     .register-form{
-
-        width: 85%;
-
         gap: 16px;
-
     }
 
     .register-form h2{
-
         font-size: 26px;
-
     }
 
     .register-form input,
-    .register-form select{
-
+    .register-form select,
+    .register-form button,
+    #backButton{
         padding: 14px;
-
         font-size: 15px;
-
-    }
-
-    .register-form button{
-
-        padding: 14px;
-
-        font-size: 16px;
-
-    }
-
-    /* BOTON ENTRAR */
-
-    .inferno-button{
-
-        padding: 14px 28px;
-
-        font-size: 16px;
-
     }
 
     /* WELCOME */
 
     .welcome-image{
-
         width: 85%;
-
         max-width: 320px;
-
     }
 
     #welcomeName{
-
-        font-size: 28px;
-
-        text-align: center;
-
+        font-size: 30px;
     }
 
     #welcomeDate{
-
         font-size: 18px;
-
-        text-align: center;
-
     }
 
     #backButton{
-
         width: 80%;
-
         max-width: 260px;
-
     }
 
 }
