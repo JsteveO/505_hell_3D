@@ -19,6 +19,11 @@ creds = ServiceAccountCredentials.from_json_keyfile_dict(
     google_creds,
     scope)
 
+
+'''creds = ServiceAccountCredentials.from_json_keyfile_name(
+    "credentials.json",
+    scope)'''
+
 client = gspread.authorize(creds)
 sheet = client.open("data_infierno").sheet1
 
